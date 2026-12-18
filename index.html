@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>अमीन सेवा - दीपक कुमार</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314532d'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white'>📐</text></svg>" />
+  <style>
+    :root {
+      --primary: #14532d; --primary-mid: #166534; --primary-light: #dcfce7;
+      --accent: #0369a1; --whatsapp: #15803d; --danger: #b91c1c;
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; user-select: none; }
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; justify-content: space-between; align-items: center;
+    }
+    .app-header h1 { margin: 0; font-size: 1.12rem; }
+    .app-header small { font-size: 0.74rem; opacity: 0.92; display: block; font-weight: normal; }
+    .install-btn {
+      background: #facc15; color: #0f172a; border: none; border-radius: 6px;
+      padding: 6px 10px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    select, input, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text); }
+    .form-group { margin-bottom: 12px; }
+    .amin-card { background: var(--card); border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 5px solid var(--primary); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .amin-name { font-size: 1.06rem; font-weight: 700; margin: 0; }
+    .badge { background: var(--primary-light); color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .rate-box { margin: 8px 0; font-size: 0.9rem; font-weight: 600; color: #1e293b; background: #f8fafc; padding: 8px 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .services-text { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; max-height: 85px; overflow-y: auto; margin-bottom: 12px; }
+    .tag { background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; font-size: 0.74rem; font-weight: 500; }
+    .btn { border: none; border-radius: 8px; padding: 10px; font-weight: 600; font-size: 0.85rem; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 5px; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-call { background: var(--accent); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-book { background: #d97706; color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); height: 64px; z-index: 60; box-shadow: 0 -2px 6px rgba(0,0,0,0.06); }
+    .nav-item { border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--muted); font-weight: 600; cursor: pointer; gap: 3px; }
+    .nav-item.active { color: var(--primary); background: #f0fdf4; border-top: 2px solid var(--primary); }
+    .nav-icon { font-size: 1.2rem; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sub-tab-btn { padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; overflow-y: auto; padding: 14px; }
+    .modal { background: #fff; border-radius: 14px; max-width: 600px; margin: 10px auto; padding: 18px; }
+    .block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 170px; overflow-y: auto; border: 1px solid var(--border); padding: 10px; border-radius: 8px; background: #f8fafc; }
+    .block-check { display: flex; align-items: center; gap: 6px; font-size: 0.83rem; cursor: pointer; }
+    .block-check input { width: auto; margin: 0; }
+    .doc-paper { background: #fff; border: 2px solid #1e293b; border-radius: 8px; padding: 18px; margin-top: 12px; line-height: 1.5; user-select: text; }
+    .doc-header { text-align: center; border-bottom: 2px dashed #64748b; padding-bottom: 10px; margin-bottom: 12px; }
+    .doc-header h2 { margin: 0; color: var(--primary); font-size: 1.2rem; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0; }
+    .doc-table td { padding: 6px 4px; border-bottom: 1px solid #e2e8f0; }
+    .doc-table td:first-child { font-weight: 600; color: var(--muted); width: 42%; }
+    .sign-row { display: flex; justify-content: space-between; margin-top: 35px; font-size: 0.82rem; font-weight: 600; }
+    .sign-box { border-top: 1px solid #0f172a; padding-top: 4px; width: 42%; text-align: center; }
+    .upi-box { text-align: center; background: #f8fafc; border: 1px dashed var(--primary); border-radius: 12px; padding: 16px; margin-top: 10px; }
+    .qr-img { width: 190px; height: 190px; border: 4px solid #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app-header, .bottom-nav, .no-print, #view-search, #view-pay, #view-manage { display: none !important; }
+      #view-docs { display: block !important; }
+      .container { max-width: 100%; padding: 0; }
+      .doc-paper { border: 2px solid #000; margin: 0; }
+      .hide-on-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div>
+      <h1>📐 अमीन सेवा <small>दीपक कुमार | मो. 7667343815</small></h1>
+    </div>
+    <button class="install-btn" id="installBtn" onclick="triggerPWAInstall()">📲 ऐप इंस्टॉल</button>
+  </header>
+
+  <main class="container">
+    <section id="view-search" class="view-section active">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="filterDistrict">जिला (District) चुनें</label>
+            <select id="filterDistrict" onchange="onDistrictChange()">
+              <option value="all">सभी जिले</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterBlock">अंचल (Block) चुनें</label>
+            <select id="filterBlock" onchange="renderAmins()">
+              <option value="all">सभी अंचल</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 10px;">
+          <input type="text" id="searchInput" placeholder="🔍 अमीन का नाम या सेवा खोजें..." oninput="renderAmins()" />
+        </div>
+      </div>
+      <div id="aminList"></div>
+    </section>
+
+    <section id="view-docs" class="view-section">
+      <div class="sub-tabs no-print">
+        <button class="sub-tab-btn active" id="btnSubReceipt" onclick="switchDocTab('receipt')">🧾 नापी रसीद (PDF)</button>
+        <button class="sub-tab-btn" id="btnSubAffidavit" onclick="switchDocTab('affidavit')">🛡️ सुरक्षा शपथ पत्र (PDF)</button>
+      </div>
+
+      <div id="doc-receipt-wrap">
+        <div class="card no-print">
+          <h3 style="margin-top: 0; color: var(--primary);">🧾 नापी शुल्क रसीद विवरण</h3>
+          <div class="grid-2 form-group">
+            <div><label>आवेदक का नाम *</label><input type="text" id="recClient" placeholder="ग्राहक का नाम" oninput="updateDocs()" /></div>
+            <div><label>पिता / पति का नाम</label><input type="text" id="recFather" placeholder="पिता का नाम" oninput="updateDocs()" /></div>
+          </div>
+          <div class="grid-2 form-group">
+            <div><label>मौजा / ग्राम व अंचल</label><input type="text" id="recVillage" placeholder="उदा. वीरपुर, बेगूसराय" oninput="updateDocs()" /></div>
+            <div><label>खाता व खेसरा नंबर</label><input type="text" id="recPlot" placeholder="उदा. खाता- 45, खेसरा- 112" oninput="updateDocs()" /></div>
+          </div>
+          <div class="grid-3 form-group">
+            <div><label>रकबा (कट्ठा/धूर)</label><input type="text" id="recArea" placeholder="2 कट्ठा" oninput="updateDocs()" /></div>
+            <div><label>कुल फीस (₹)</label><input type="number" id="recTotal" value="3500" oninput="updateDocs()" /></div>
+            <div><label>जमा राशि (₹)</label><input type="number" id="recPaid" value="3500" oninput="updateDocs()" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="printDoc('receipt')">📥 रसीद PDF डाउनलोड / प्रिंट करें</button>
+        </div>
+
+        <div id="printReceiptArea" class="doc-paper">
+          <div class="doc-header">
+            <h2>भूमि पैमाइश (अमीन) शुल्क रसीद</h2>
+            <div style="font-size: 0.82rem; color: #334155;">
+              <strong>दीपक कुमार (रजिस्टर्ड अमीन)</strong> | Reg: 166/06-07 | Lic: 1238/08-09<br/>
+              पता: काजीचक, पबरा, वार्ड नं. 1, बेगूसराय | मो.: 7667343815
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 8px;">
+            <span><strong>रसीद नं.:</strong> <span id="outRecNo">AS-101</span></span>
+            <span><strong>दिनांक:</strong> <span id="outRecDate"></span></span>
+          </div>
+          <table class="doc-table">
+            <tr><td>आवेदक का नाम:</td><td id="outClient">........................................</td></tr>
+            <tr><td>पिता / पति का नाम:</td><td id="outFather">........................................</td></tr>
+            <tr><td>मौजा / अंचल:</td><td id="outVillage">........................................</td></tr>
+            <tr><td>खाता / खेसरा नं.:</td><td id="outPlot">........................................</td></tr>
+            <tr><td>कुल रकबा:</td><td id="outArea">........................................</td></tr>
+            <tr><td>कुल तय नापी शुल्क:</td><td><strong id="outTotal">₹ 3,500</strong></td></tr>
+            <tr><td>प्राप्त राशि (जमा):</td><td style="color: #15803d; font-weight: 700;" id="outPaid">₹ 3,500</td></tr>
+            <tr><td>शेष बकाया राशि:</td><td style="color: #b91c1c; font-weight: 700;" id="outDue">₹ 0</td></tr>
+          </table>
+          <div class="sign-row">
+            <div class="sign-box">आवेदक के हस्ताक्षर</div>
+            <div class="sign-box">अमीन के हस्ताक्षर एवं मुहर</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="doc-affidavit-wrap" style="display: none;">
+        <div class="card no-print">
+          <h3 style="margin-top: 0; color: var(--primary);">🛡️ अमीन सुरक्षा की गारंटी (शपथ पत्र)</h3>
+          <button class="btn btn-primary" onclick="printDoc('affidavit')">📥 सुरक्षा शपथ पत्र PDF डाउनलोड / प्रिंट करें</button>
+        </div>
+
+        <div id="printAffidavitArea" class="doc-paper hide-on-print">
+          <div class="doc-header">
+            <h2>अमीन सुरक्षा एवं सहमति शपथ-पत्र</h2>
+            <div style="font-size: 0.8rem; color: #334155;">
+              अमीन: <strong>दीपक कुमार</strong> (Reg: 166/06-07, Lic: 1238/08-09) | मो.: 7667343815
+            </div>
+          </div>
+          <div style="font-size: 0.88rem; text-align: justify;">
+            मैं <strong class="aff-client">........................................</strong>, पिता/पति <strong class="aff-father">........................................</strong>,
+            ग्राम/मौजा <strong class="aff-village">........................................</strong> का निवासी हूँ। मैंने अपनी निजी भूमि
+            (खाता/खेसरा: <strong class="aff-plot">....................</strong>, रकबा: <strong class="aff-area">............</strong>)
+            की पैमाइश हेतु रजिस्टर्ड अमीन <strong>श्री दीपक कुमार</strong> को नियुक्त किया है।<br/><br/>
+            1. नापी स्थल पर किसी भी वाद-विवाद या अप्रिय घटना से अमीन महोदय की जान-माल की सुरक्षा की संपूर्ण जिम्मेदारी मेरी होगी।<br/>
+            2. अमीन महोदय केवल सरकारी नक्शा एवं खतियान के आधार पर निष्पक्ष पैमाइश करेंगे, जो मुझे स्वीकार होगा।<br/>
+            3. निर्धारित नापी शुल्क (<strong class="aff-fee">₹ 3,500</strong>) नापी की तिथि से पूर्व जमा कर दिया जाएगा।
+          </div>
+          <div class="sign-row">
+            <div class="sign-box">आवेदक के हस्ताक्षर व मो. नं.</div>
+            <div class="sign-box">अमीन के हस्ताक्षर एवं मुहर</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pay" class="view-section">
+      <div class="card">
+        <h3 style="margin-top: 0; color: var(--primary);">💳 ऑनलाइन पेमेंट (PhonePe / UPI)</h3>
+        <div class="form-group">
+          <label>अमीन की UPI ID (DEEPAK KUMAR)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="upiIdInput" value="7667343815-n41a@ybl" oninput="updateQR()" />
+            <button class="btn btn-outline" onclick="copyUpi()">📋 कॉपी</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>भुगतान राशि दर्ज करें (₹)</label>
+          <input type="number" id="payAmountInput" value="3500" oninput="updateQR()" />
+        </div>
+        <div class="upi-box">
+          <div style="font-size: 0.85rem; font-weight: 700; color: #5b21b6; margin-bottom: 4px;">PhonePe / UPI ACCEPTED HERE</div>
+          <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 8px;">नाम: <strong>DEEPAK KUMAR</strong></div>
+          <img id="upiQrImage" class="qr-img" src="" alt="UPI QR Code" />
+          <div style="font-weight: 800; font-size: 1.15rem; color: var(--primary); margin: 8px 0;" id="qrAmountText">राशि: ₹ 3,500</div>
+          <a id="upiDirectLink" href="#" class="btn btn-primary" style="max-width: 260px;">📲 सीधे PhonePe / UPI ऐप से भुगतान करें</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-manage" class="view-section">
+      <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong>अमीन प्रोफ़ाइल प्रबंधन</strong>
+          <small style="display: block; color: var(--muted);">अंचल के अनुसार अमीन जोड़ें या एडिट करें</small>
+        </div>
+        <button class="btn btn-primary" style="width: auto;" onclick="openAminModal()">+ नया अमीन</button>
+      </div>
+      <div id="manageList"></div>
+    </section>
+  </main>
+
+  <div id="aminModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 id="aminModalTitle" style="margin: 0; color: var(--primary);">अमीन विवरण</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('aminModal')">✕ बंद करें</button>
+      </div>
+      <form onsubmit="saveAmin(event)">
+        <input type="hidden" id="editAminId" />
+        <div class="form-group"><label>अमीन का नाम व पद *</label><input type="text" id="inAminName" required placeholder="उदा. दीपक कुमार (रजिस्टर्ड अमीन)" /></div>
+        <div class="grid-2 form-group">
+          <div><label>मोबाइल / WhatsApp नं. *</label><input type="tel" id="inAminPhone" required maxlength="10" placeholder="7667343815" /></div>
+          <div><label>अनुभव (वर्ष) *</label><input type="number" id="inAminExp" required value="18" /></div>
+        </div>
+        <div class="grid-2 form-group">
+          <div><label>फीस (₹ प्रति कट्ठा) *</label><input type="number" id="inAminRate" required value="3500" /></div>
+          <div>
+            <label>मुख्य जिला *</label>
+            <select id="inAminDistrict" onchange="renderModalBlocks()">
+              <option value="बेगूसराय">बेगूसराय</option>
+              <option value="भागलपुर">भागलपुर</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>कार्यक्षेत्र अंचल (Blocks) चुनें *</label>
+          <div class="block-grid" id="modalBlockGrid"></div>
+        </div>
+        <div class="form-group"><label>सेवाएं एवं पंजीकरण विवरण</label><textarea id="inAminServices" rows="2">भूमि पैमाइश, आपसी बंटवारा, नक्शा जांच (Reg: 166/06-07)</textarea></div>
+        <button type="submit" class="btn btn-primary">💾 प्रोफ़ाइल सेव करें</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="margin: 0; color: var(--primary);">📅 ऑनलाइन नापी बुकिंग</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('bookingModal')">✕ बंद करें</button>
+      </div>
+      <form onsubmit="submitBooking(event)">
+        <input type="hidden" id="bookAminPhone" />
+        <div class="form-group"><label>चयनित अमीन</label><input type="text" id="bookAminName" readonly style="background: #f1f5f9; font-weight: 700;" /></div>
+        <div class="grid-2 form-group">
+          <div><label>आपका नाम *</label><input type="text" id="bookClientName" required placeholder="अपना नाम लिखें" /></div>
+          <div><label>आपका मोबाइल नं. *</label><input type="tel" id="bookClientPhone" required maxlength="10" placeholder="10 अंकों का नंबर" /></div>
+        </div>
+        <div class="grid-2 form-group">
+          <div><label>अंचल व गाँव (मौजा) *</label><input type="text" id="bookLocation" required placeholder="उदा. वीरपुर, बेगूसराय" /></div>
+          <div><label>नापी की संभावित तारीख *</label><input type="date" id="bookDate" required /></div>
+        </div>
+        <div class="form-group"><label>अनुमानित रकबा (कट्ठा / धूर)</label><input type="text" id="bookArea" placeholder="उदा. 3 कट्ठा" /></div>
+        <button type="submit" class="btn btn-wa" style="width: 100%;">✅ WhatsApp पर बुकिंग कन्फर्म करें</button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('search', this)"><span class="nav-icon">🔍</span><span>अमीन / बुकिंग</span></button>
+    <button class="nav-item" onclick="switchTab('docs', this)"><span class="nav-icon">📄</span><span>रसीद व शपथ</span></button>
+    <button class="nav-item" onclick="switchTab('pay', this)"><span class="nav-icon">💳</span><span>ऑनलाइन Pay</span></button>
+    <button class="nav-item" onclick="switchTab('manage', this)"><span class="nav-icon">⚙️</span><span>अमीन जोड़ें</span></button>
+  </nav>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function triggerPWAInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        alert("PWA ऐप इंस्टॉल करने के लिए:
+
+1. इन तीनों फाइलों (index.html, manifest.json, sw.js) के फोल्डर को Netlify Drop पर अपलोड करें।
+2. मिले हुए लिंक को Chrome में खोलें और ऊपर 3 डॉट्स (⋮) दबाकर 'Install app' या 'Add to Home screen' पर क्लिक करें।");
+      }
+    }
+
+    const districtBlocks = {
+      "बेगूसराय": ["वीरपुर", "बेगूसराय सदर", "बरौनी", "तेघड़ा", "बछवाड़ा", "मंसूरचक", "भगवानपुर", "चेरिया बरियारपुर", "खोदावंदपुर", "छौड़ाही", "गढ़पुरा", "नावकोठी", "डंडारी", "बलिया", "साहेबपुर कमाल", "मटिहानी", "शाम्हो अकहा कुरहा", "बखरी"],
+      "भागलपुर": ["जगदीशपुर", "सुलतानगंज", "शाहकुंड", "नाथनगर", "सबौर", "गोराडीह", "कहलगांव", "पीरपैंती", "सन्हौला", "नवगछिया", "बिहपुर", "नारायणपुर", "खरीक", "गोपालपुर", "रंगरा चौक", "इस्माइलपुर"]
+    };
+
+    const defaultAmins = [{
+      id: 1,
+      name: "दीपक कुमार (रजिस्टर्ड अमीन)",
+      phone: "7667343815",
+      exp: 18,
+      rate: 3500,
+      district: "बेगूसराय",
+      blocks: ["वीरपुर", "बेगूसराय सदर", "बरौनी", "तेघड़ा", "बखरी", "मंसूरचक", "भगवानपुर", "चेरिया बरियारपुर", "बछवाड़ा", "खोदावंदपुर", "छौड़ाही", "गढ़पुरा", "नावकोठी", "डंडारी", "बलिया", "साहेबपुर कमाल", "मटिहानी", "शाम्हो अकहा कुरहा"],
+      services: "भूमि पैमाइश, आपसी बंटवारा, प्लॉट सीमांकन, खतियान व नक्शा जांच (Reg: 166/06-07 | Lic: 1238/08-09)"
+    }];
+
+    let amins = JSON.parse(localStorage.getItem("aminSewaPWAV3")) || defaultAmins;
+    let selectedModalBlocks = [];
+
+    function saveToStorage() { localStorage.setItem("aminSewaPWAV3", JSON.stringify(amins)); }
+
+    function initApp() {
+      const distSel = document.getElementById("filterDistrict");
+      Object.keys(districtBlocks).forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d; opt.textContent = d;
+        distSel.appendChild(opt);
+      });
+      onDistrictChange();
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("outRecDate").textContent = today.split("-").reverse().join("/");
+      document.getElementById("outRecNo").textContent = "AS-" + Math.floor(100 + Math.random() * 900);
+      document.getElementById("bookDate").value = today;
+      updateDocs();
+      updateQR();
+    }
+
+    function onDistrictChange() {
+      const dist = document.getElementById("filterDistrict").value;
+      const blockSel = document.getElementById("filterBlock");
+      blockSel.innerHTML = '<option value="all">सभी अंचल</option>';
+      let list = dist === "all" ? Object.values(districtBlocks).flat() : (districtBlocks[dist] || []);
+      list.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b; opt.textContent = b;
+        blockSel.appendChild(opt);
+      });
+      renderAmins();
+    }
+
+    function renderAmins() {
+      const dist = document.getElementById("filterDistrict").value;
+      const block = document.getElementById("filterBlock").value;
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const container = document.getElementById("aminList");
+
+      const filtered = amins.filter(a => {
+        const matchDist = dist === "all" || a.district === dist || a.blocks.some(b => (districtBlocks[dist] || []).includes(b));
+        const matchBlock = block === "all" || a.blocks.includes(block);
+        const matchQ = !q || a.name.toLowerCase().includes(q) || a.services.toLowerCase().includes(q) || a.blocks.some(b => b.toLowerCase().includes(q));
+        return matchDist && matchBlock && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center;padding:30px;color:#64748b;">इस जिला/अंचल में कोई अमीन नहीं मिला।</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(a => `
+        <div class="amin-card">
+          <div class="card-top">
+            <h3 class="amin-name">${a.name}</h3>
+            <span class="badge">⭐ ${a.exp} वर्ष अनुभव</span>
+          </div>
+          <div class="rate-box">💰 नापी शुल्क: ₹${Number(a.rate).toLocaleString("en-IN")} / कट्ठा (${a.district})</div>
+          <div class="services-text">${a.services}</div>
+          <div class="tags">${a.blocks.map(b => `<span class="tag">📍 ${b}</span>`).join("")}</div>
+          <div class="grid-3">
+            <a href="tel:+91${a.phone}" class="btn btn-call">📞 कॉल</a>
+            <button class="btn btn-book" onclick="openBookingModal(${a.id})">📅 बुकिंग</button>
+            <a href="https://wa.me/91${a.phone}?text=${encodeURIComponent('नमस्ते ' + a.name + ', मुझे जमीन नापी के लिए संपर्क करना है।')}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openBookingModal(id) {
+      const a = amins.find(item => item.id === id);
+      if (!a) return;
+      document.getElementById("bookAminName").value = a.name;
+      document.getElementById("bookAminPhone").value = a.phone;
+      document.getElementById("bookingModal").style.display = "block";
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const msg = `*नया ऑनलाइन नापी बुकिंग अनुरोध*
+अमीन: ${document.getElementById("bookAminName").value}
+आवेदक: ${document.getElementById("bookClientName").value} (${document.getElementById("bookClientPhone").value})
+स्थान/अंचल: ${document.getElementById("bookLocation").value}
+तारीख: ${document.getElementById("bookDate").value}
+रकबा: ${document.getElementById("bookArea").value || "तय नहीं"}`;
+      closeModal("bookingModal");
+      window.open(`https://wa.me/91${document.getElementById("bookAminPhone").value}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function switchDocTab(type) {
+      document.getElementById("btnSubReceipt").classList.toggle("active", type === "receipt");
+      document.getElementById("btnSubAffidavit").classList.toggle("active", type === "affidavit");
+      document.getElementById("doc-receipt-wrap").style.display = type === "receipt" ? "block" : "none";
+      document.getElementById("doc-affidavit-wrap").style.display = type === "affidavit" ? "block" : "none";
+    }
+
+    function updateDocs() {
+      const client = document.getElementById("recClient").value || "........................................";
+      const father = document.getElementById("recFather").value || "........................................";
+      const village = document.getElementById("recVillage").value || "........................................";
+      const plot = document.getElementById("recPlot").value || "........................................";
+      const area = document.getElementById("recArea").value || "........................................";
+      const total = Number(document.getElementById("recTotal").value) || 0;
+      const paid = Number(document.getElementById("recPaid").value) || 0;
+      const due = Math.max(0, total - paid);
+
+      document.getElementById("outClient").textContent = client;
+      document.getElementById("outFather").textContent = father;
+      document.getElementById("outVillage").textContent = village;
+      document.getElementById("outPlot").textContent = plot;
+      document.getElementById("outArea").textContent = area;
+      document.getElementById("outTotal").textContent = "₹ " + total.toLocaleString("en-IN");
+      document.getElementById("outPaid").textContent = "₹ " + paid.toLocaleString("en-IN");
+      document.getElementById("outDue").textContent = "₹ " + due.toLocaleString("en-IN");
+
+      document.querySelectorAll(".aff-client").forEach(el => el.textContent = client);
+      document.querySelectorAll(".aff-father").forEach(el => el.textContent = father);
+      document.querySelectorAll(".aff-village").forEach(el => el.textContent = village);
+      document.querySelectorAll(".aff-plot").forEach(el => el.textContent = plot);
+      document.querySelectorAll(".aff-area").forEach(el => el.textContent = area);
+      document.querySelectorAll(".aff-fee").forEach(el => el.textContent = "₹ " + total.toLocaleString("en-IN"));
+    }
+
+    function printDoc(type) {
+      document.getElementById("printReceiptArea").classList.toggle("hide-on-print", type !== "receipt");
+      document.getElementById("printAffidavitArea").classList.toggle("hide-on-print", type !== "affidavit");
+      window.print();
+    }
+
+    function updateQR() {
+      const upi = document.getElementById("upiIdInput").value.trim() || "7667343815-n41a@ybl";
+      const amt = Number(document.getElementById("payAmountInput").value) || 0;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent("DEEPAK KUMAR")}&am=${amt}&cu=INR`;
+      document.getElementById("upiQrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+      document.getElementById("qrAmountText").textContent = "राशि: ₹ " + amt.toLocaleString("en-IN");
+      document.getElementById("upiDirectLink").href = upiUri;
+    }
+
+    function copyUpi() {
+      navigator.clipboard.writeText(document.getElementById("upiIdInput").value);
+      alert("UPI ID कॉपी हो गई!");
+    }
+
+    function renderManageList() {
+      document.getElementById("manageList").innerHTML = amins.map(a => `
+        <div class="amin-card" style="padding: 12px;">
+          <div class="card-top">
+            <div><strong>${a.name}</strong><div style="font-size:0.8rem;color:var(--muted);">जिला: ${a.district} | अंचल: ${a.blocks.length}</div></div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="editAmin(${a.id})">✏️ एडिट</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteAmin(${a.id})">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderModalBlocks() {
+      const dist = document.getElementById("inAminDistrict").value;
+      const blocks = districtBlocks[dist] || [];
+      document.getElementById("modalBlockGrid").innerHTML = blocks.map(b => `
+        <label class="block-check"><input type="checkbox" name="mBlock" value="${b}" ${selectedModalBlocks.includes(b) ? "checked" : ""} /><span>${b}</span></label>
+      `).join("");
+    }
+
+    function openAminModal() {
+      document.getElementById("editAminId").value = "";
+      document.getElementById("inAminName").value = "";
+      document.getElementById("inAminPhone").value = "";
+      selectedModalBlocks = ["वीरपुर"];
+      document.getElementById("aminModalTitle").textContent = "नया अमीन जोड़ें";
+      renderModalBlocks();
+      document.getElementById("aminModal").style.display = "block";
+    }
+
+    function editAmin(id) {
+      const a = amins.find(item => item.id === id);
+      if (!a) return;
+      document.getElementById("editAminId").value = a.id;
+      document.getElementById("inAminName").value = a.name;
+      document.getElementById("inAminPhone").value = a.phone;
+      document.getElementById("inAminExp").value = a.exp;
+      document.getElementById("inAminRate").value = a.rate;
+      document.getElementById("inAminDistrict").value = a.district;
+      document.getElementById("inAminServices").value = a.services;
+      selectedModalBlocks = [...a.blocks];
+      document.getElementById("aminModalTitle").textContent = "अमीन विवरण एडिट करें";
+      renderModalBlocks();
+      document.getElementById("aminModal").style.display = "block";
+    }
+
+    function saveAmin(e) {
+      e.preventDefault();
+      const id = document.getElementById("editAminId").value;
+      const checked = Array.from(document.querySelectorAll('input[name="mBlock"]:checked')).map(el => el.value);
+      if (checked.length === 0) return alert("कम से कम एक अंचल चुनें।");
+      const obj = {
+        id: id ? Number(id) : Date.now(),
+        name: document.getElementById("inAminName").value.trim(),
+        phone: document.getElementById("inAminPhone").value.trim(),
+        exp: Number(document.getElementById("inAminExp").value),
+        rate: Number(document.getElementById("inAminRate").value),
+        district: document.getElementById("inAminDistrict").value,
+        blocks: checked,
+        services: document.getElementById("inAminServices").value.trim()
+      };
+      if (id) {
+        const idx = amins.findIndex(item => item.id === Number(id));
+        if (idx > -1) amins[idx] = obj;
+      } else {
+        amins.unshift(obj);
+      }
+      saveToStorage();
+      closeModal("aminModal");
+      renderManageList();
+      renderAmins();
+    }
+
+    function deleteAmin(id) {
+      if (confirm("क्या आप इस प्रोफ़ाइल को हटाना चाहते हैं?")) {
+        amins = amins.filter(item => item.id !== id);
+        saveToStorage();
+        renderManageList();
+        renderAmins();
+      }
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      btn.classList.add("active");
+      if (tab === "manage") renderManageList();
+      if (tab === "search") renderAmins();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
